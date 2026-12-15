@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
-# Symlinks CLAUDE.md into Claude's config directory and every skill directory
-# in this repo (a directory containing SKILL.md) into Claude's skills directory
-# so Claude Code can discover them.
+# Symlinks every skill directory in this repo (a directory containing SKILL.md)
+# into Claude's skills directory so Claude Code can discover them.
 
 set -euo pipefail
 
@@ -26,9 +25,7 @@ link() {
     fi
 }
 
-mkdir -p "$claude_dir" "$skills_dir"
-
-link "$repo_dir/CLAUDE.md" "$claude_dir/CLAUDE.md" CLAUDE.md
+mkdir -p "$skills_dir"
 
 found=0
 for skill_file in "$repo_dir"/*/SKILL.md; do
