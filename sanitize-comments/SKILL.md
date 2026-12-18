@@ -1,8 +1,7 @@
 ---
 name: sanitize-comments
-description: Review every code comment added or changed in the current repo's diff against the comment and writing rules in the user's CLAUDE.md and the repo's own guidelines, then delete or tighten the ones that break them. Use when the user runs /sanitize-comments, optionally with a base ref. Defaults to the fork point from the primary branch.
+description: Review every code comment added or changed in the current repo's diff against the comment and writing rules in the user's CLAUDE.md and the repo's own guidelines, then delete or tighten the ones that break them. Use when the user runs /sanitize-comments, optionally with a base ref, or asks to clean up the comments in their changes. Defaults to the fork point from the primary branch.
 argument-hint: [base-ref]
-disable-model-invocation: true
 allowed-tools: Bash(git diff:*) Bash(git ls-files:*) Bash(git merge-base:*) Bash(git symbolic-ref:*) Bash(git show-ref:*) Read Edit
 ---
 
