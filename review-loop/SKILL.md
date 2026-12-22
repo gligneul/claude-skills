@@ -1,8 +1,7 @@
 ---
 name: review-loop
-description: Repeatedly clean up and review the current branch's changes until the PR review finds no critical or important issues. Each iteration runs /sanitize-comments and /pr-review-toolkit:review-pr simplify in subagents, then /pr-review-toolkit:review-pr all in a fresh subagent, and applies only the findings worth their complexity. Use when the user runs /review-loop, optionally with a reviewer model and an iteration cap.
+description: Repeatedly clean up and review the current branch's changes until the PR review finds no critical or important issues. Each iteration runs /sanitize-comments and /pr-review-toolkit:review-pr simplify in subagents, then /pr-review-toolkit:review-pr all in a fresh subagent, and applies only the findings worth their complexity. Use when the user runs /review-loop, optionally with a reviewer model and an iteration cap, or when the user or the instructions an agent was given ask to review and fix the changes in a loop until the review is clean. Do not use for a single review pass, because each iteration launches three subagents.
 argument-hint: [model] [max-iterations]
-disable-model-invocation: true
 allowed-tools: Agent Read Edit Grep Glob Bash(git diff:*) Bash(git status:*)
 ---
 
